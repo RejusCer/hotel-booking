@@ -1,0 +1,47 @@
+# Dependencies
+/vendor/
+/node_modules/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+/auth.json
+/storage/*.key
+
+# Vite and public assets
+/public/build/
+/public/hot
+/public/storage
+/public/fonts-manifest.dev.json
+
+# Logs and temporary files
+*.log
+/storage/pail/
+
+# Testing
+/.phpunit.cache/
+.phpunit.result.cache
+/coverage/
+
+# Local databases
+/database/*.sqlite
+/database/*.sqlite-*
+
+# IDE and editor files
+/.idea/
+/.vscode/
+/.cursor/
+/.codex/
+/.nova/
+/.zed/
+.phpactor.json
+_ide_helper.php
+
+# Homestead
+Homestead.json
+Homestead.yaml
+
+# Operating system files
+.DS_Store
+Thumbs.db
