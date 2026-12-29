@@ -1,0 +1,58 @@
+<?php
+
+namespace App\Models;
+
+use App\Enums\ReservationStatus;
+use Database\Factories\ReservationFactory;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class Reservation extends Model
+{
+    /** @use HasFactory<ReservationFactory> */
+    use HasFactory;
+
+    protected function casts(): array
+    {
+        return [
+            'check_in' => 'immutable_date',
+            'check_out' => 'immutable_date',
+            'guests' => 'integer',
+            'status' => ReservationStatus::class,
+            'price_per_night_cents' => 'integer',
+            'total_price_cents' => 'integer',
+            'cancelled_at' => 'immutable_datetime',
+        ];
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function room(): BelongsTo
+    {
+        return $this->belongsTo(Room::class);
+    }
+
+    #[Scope]
+    protected function blocking(Builder $query): void
+    {
+        $query->whereIn('status', ReservationStatus::blocking());
+    }
+
+    #[Scope]
+    protected function overlapping(Builder $query, string $checkIn, string $checkOut): void
+    {
+        $query->blocking()->where('check_in', '<', $checkOut)->where('check_out', '>', $checkIn);
+    }
+
+    #[Scope]
+    protected function currentOrUpcoming(Builder $query): void
+    {
+        $query->blocking()->where('check_out', '>', today(config('hotel.timezone'))->toDateString());
+    }
+}

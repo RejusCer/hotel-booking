@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\RoomStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\RoomRequest;
 use App\Models\Room;
 use App\Models\RoomType;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class RoomController extends Controller
@@ -45,14 +48,28 @@ class RoomController extends Controller
 
     public function update(RoomRequest $request, Room $room): RedirectResponse
     {
-        $room->update($request->validated());
+        DB::transaction(function () use ($room, $request) {
+            $current = Room::lockForUpdate()->findOrFail($room->id);
+            $current->fill($request->validated());
+            if (($current->isDirty('room_type_id') || $current->status === RoomStatus::Maintenance)
+                && $current->reservations()->currentOrUpcoming()->exists()) {
+                throw ValidationException::withMessages(['room' => 'This room has current or upcoming reservations.']);
+            }
+            $current->save();
+        }, 3);
 
         return to_route('admin.rooms.index')->with('status', 'Room updated.');
     }
 
     public function destroy(Room $room): RedirectResponse
     {
-        $room->delete();
+        DB::transaction(function () use ($room) {
+            $current = Room::lockForUpdate()->findOrFail($room->id);
+            if ($current->reservations()->exists()) {
+                throw ValidationException::withMessages(['room' => 'Rooms with reservation history cannot be deleted.']);
+            }
+            $current->delete();
+        });
 
         return to_route('admin.rooms.index')->with('status', 'Room deleted.');
     }
