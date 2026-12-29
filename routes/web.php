@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Admin\RoomController;
+use App\Http\Controllers\Admin\RoomTypeController;
 use App\Http\Controllers\RegisteredUserController;
 use App\Http\Controllers\SessionController;
 use App\Models\User;
@@ -18,5 +20,11 @@ Route::middleware('auth')->group(function () {
     Route::view('/account', 'account')->name('account');
     Route::post('/logout', [SessionController::class, 'destroy'])->name('logout');
 
-    Route::view('/admin', 'admin')->can('accessAdmin', User::class)->name('admin');
+    Route::prefix('admin')->middleware('can:accessAdmin,'.User::class)->group(function () {
+        Route::view('/', 'admin')->name('admin');
+        Route::name('admin.')->group(function () {
+            Route::resource('room-types', RoomTypeController::class)->except('show');
+            Route::resource('rooms', RoomController::class)->except('show');
+        });
+    });
 });

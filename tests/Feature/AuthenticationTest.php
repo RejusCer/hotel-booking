@@ -4,19 +4,13 @@ namespace Tests\Feature;
 
 use App\Enums\UserRole;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Tests\AppliesTestMigrations;
 use Tests\TestCase;
 
 class AuthenticationTest extends TestCase
 {
-    use RefreshDatabase;
-
-    // Apply pending migrations only. Each test runs inside a rolled-back transaction.
-    protected function migrateDatabases(): void
-    {
-        $this->artisan('migrate')->assertSuccessful();
-    }
+    use AppliesTestMigrations;
 
     protected function setUp(): void
     {
