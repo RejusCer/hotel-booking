@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#113633"/><stop offset=".37" stop-color="#568680"/>
+      <stop offset=".58" stop-color="#ffc38e"/><stop offset="1" stop-color="#ae5d45"/>
+    </linearGradient>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="#6c9992"/><stop offset="1" stop-color="#113536"/>
+    </linearGradient>
+    <pattern id="rooms" width="47" height="74" patternUnits="userSpaceOnUse">
+      <path d="M12 60V28a12 12 0 0 1 24 0v32" fill="#163638"/>
+      <path d="M15 56V29a9 9 0 0 1 18 0v27" fill="#ffdb92"/>
+      <path d="M24 18v41M14 33h20M6 60h36" stroke="#573d33" stroke-width="3"/>
+    </pattern>
+    <g id="tree">
+      <path d="M-3 0v-68h6V0" fill="#152f2b"/>
+      <path d="M0-268Q-42-13 0-19Q42-13 0-268" fill="#123d38"/>
+      <path d="M0-268Q42-13 0-19" fill="#0f302f"/>
+    </g>
+    <g id="wing">
+      <path d="M0 0h188v222H0" fill="#dc946b"/>
+      <path d="M0 0h188v222H0" fill="url(#rooms)"/>
+      <path d="M0 0h188L158-38H28" fill="#743c32"/>
+      <path d="M-5 0h198M0 74h188M0 148h188" stroke="#ffce93" stroke-width="7"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h800v1000H0z"/>
+  <circle cx="480" cy="362" r="115" fill="#ffe1a2"/>
+  <g fill="none" stroke="#193b39" stroke-width="3">
+    <path d="M189 302q18-4 30 9 6-16 25-20m-10 42q11-3 20 6 6-11 17-11m-5-41q11-3 20 6 6-11 17-11"/>
+  </g>
+  <path fill="#79938a" d="M0 448l130-64 70 27 66-39 167 97 184-102 183 94v285H0"/>
+  <path fill="#416e68" d="M0 374l109 48 94 18 198 108 185-99 73-25 141-99v413H0"/>
+  <path fill="#214d47" d="M0 451q152 4 421 191Q637 485 800 426v322H0"/>
+  <path fill="url(#lake)" d="M0 727h800v273H0z"/>
+  <path fill="#f3c586" opacity=".36" d="M133 746h535l-95 34 134 8-186 18 70 13-168 13 73 17-166-4 42-19-203-22 98-21z"/>
+  <use href="#wing" x="125" y="506"/><use href="#wing" x="487" y="506"/>
+  <path fill="#ffd49b" d="M306 728V449l94-72 94 72v279z"/>
+  <path fill="none" stroke="#783e35" stroke-width="14" d="M285 458l115-88 115 88"/>
+  <circle cx="400" cy="436" r="17" fill="#143d38" stroke="#e9a16d" stroke-width="6"/>
+  <path fill="url(#rooms)" transform="translate(306 469)" d="M0 0h188v148H0z"/>
+  <path stroke="#b87454" stroke-width="5" d="M306 467h188M306 617h188"/>
+  <path d="M363 728v-54a37 37 0 0 1 74 0v54" fill="#204340" stroke="#cf8660" stroke-width="7"/>
+  <path d="M373 728v-43h54v43" fill="#ffd991"/>
+  <path stroke="#25403c" stroke-width="4" d="M400 682v46"/>
+  <path stroke="#183e39" stroke-width="19" d="M0 732h800"/>
+  <use href="#tree" x="145" y="730"/><use href="#tree" x="300" y="730"/>
+  <use href="#tree" x="504" y="730"/><use href="#tree" x="681" y="730"/>
+  <g fill="none" stroke="#ffe0a6" opacity=".55" stroke-linecap="round" stroke-width="4">
+    <path d="M170 756h282m21 0h137M262 777h127m95 6h73M302 807h148m-87 35h66m-5 54h48m-87-21h56m-257-57h40m312 1h80"/>
+  </g>
+  <path fill="#102f2e" d="M0 510q112 116 118 282l128 47L0 954zm800 36q-117 124-111 291L501 937l299-9z"/>
+  <use href="#tree" transform="translate(63 811) scale(1.9)"/>
+  <use href="#tree" transform="translate(746 856) scale(1.75)"/>
+  <path d="M0 879q175 3 370 121H0zm800-56q-153 63-222 177h222" fill="#092728"/>
+</svg>

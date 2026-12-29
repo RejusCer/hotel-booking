@@ -1,0 +1,23 @@
+$brass: #bb8548;
+
+[x-cloak] {
+    display: none !important;
+}
+
+.hotel-art {
+    background: #193d3b url('../images/hotel.svg') center / cover no-repeat;
+}
+
+.hotel-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    letter-spacing: -0.035em;
+
+    &::before {
+        content: '';
+        display: block;
+        width: 3rem;
+        height: 2px;
+        margin-bottom: 1.5rem;
+        background: $brass;
+    }
+}
