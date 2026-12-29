@@ -38,6 +38,12 @@ class Reservation extends Model
         return $this->belongsTo(Room::class);
     }
 
+    public function canBeCancelled(): bool
+    {
+        return $this->status === ReservationStatus::Confirmed
+            && $this->check_in->toDateString() >= today(config('hotel.timezone'))->toDateString();
+    }
+
     #[Scope]
     protected function blocking(Builder $query): void
     {

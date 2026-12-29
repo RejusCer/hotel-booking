@@ -17,6 +17,6 @@ class RegisteredUserController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return to_route('account');
+        return redirect()->intended(route('account'));
     }
 }

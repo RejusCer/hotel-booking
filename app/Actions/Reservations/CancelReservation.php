@@ -19,8 +19,7 @@ class CancelReservation
             $current = Reservation::lockForUpdate()->findOrFail($reservation->id);
             Gate::forUser($actor)->authorize('cancel', $current);
 
-            if ($current->status !== ReservationStatus::Confirmed
-                || $current->check_in->toDateString() < today(config('hotel.timezone'))->toDateString()) {
+            if (! $current->canBeCancelled()) {
                 throw ValidationException::withMessages(['reservation' => 'Only confirmed stays that have not started can be cancelled.']);
             }
 

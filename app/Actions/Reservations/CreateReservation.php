@@ -9,6 +9,7 @@ use App\Services\ReservationPriceCalculator;
 use App\Services\RoomAvailabilityService;
 use App\Services\Stay;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class CreateReservation
 {
@@ -17,11 +18,15 @@ class CreateReservation
         private ReservationPriceCalculator $prices,
     ) {}
 
-    public function handle(User $customer, int $roomId, Stay $stay): Reservation
+    public function handle(User $customer, int $roomId, Stay $stay, ?int $reviewedRate = null): Reservation
     {
-        return DB::transaction(function () use ($customer, $roomId, $stay) {
+        return DB::transaction(function () use ($customer, $roomId, $stay, $reviewedRate) {
             $room = $this->availability->lockAvailableRoom($roomId, $stay);
             $rate = $room->roomType->price_per_night_cents;
+
+            if ($reviewedRate !== null && $reviewedRate !== $rate) {
+                throw ValidationException::withMessages(['rate' => 'The nightly rate changed. Please review the updated price before confirming.']);
+            }
 
             $reservation = new Reservation;
             $reservation->user()->associate($customer);

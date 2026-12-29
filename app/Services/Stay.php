@@ -9,17 +9,21 @@ final readonly class Stay
 {
     public function __construct(public string $checkIn, public string $checkOut, public int $guests)
     {
-        Validator::make([
-            'check_in' => $checkIn,
-            'check_out' => $checkOut,
-            'guests' => $guests,
-        ], [
-            'check_in' => ['required', 'date_format:Y-m-d'],
-            'check_out' => ['required', 'date_format:Y-m-d', 'after:check_in'],
-            'guests' => ['integer', 'between:1,65535'],
-        ])->validate();
+        Validator::make($this->parameters(), self::rules())->validate();
+    }
 
-        $this->ensureArrivalIsCurrent();
+    public static function rules(): array
+    {
+        return [
+            'check_in' => ['required', 'date_format:Y-m-d', 'after_or_equal:'.today(config('hotel.timezone'))->toDateString()],
+            'check_out' => ['required', 'date_format:Y-m-d', 'after:check_in'],
+            'guests' => ['required', 'integer', 'between:1,65535'],
+        ];
+    }
+
+    public function parameters(): array
+    {
+        return ['check_in' => $this->checkIn, 'check_out' => $this->checkOut, 'guests' => $this->guests];
     }
 
     public function ensureArrivalIsCurrent(): void
