@@ -8,16 +8,23 @@ use App\Http\Requests\Admin\RoomRequest;
 use App\Models\Room;
 use App\Models\RoomType;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class RoomController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
+        $request->validate(['status' => ['nullable', Rule::enum(RoomStatus::class)]]);
+
         return view('admin.rooms.index', [
-            'rooms' => Room::with('roomType')->orderBy('number')->paginate(20),
+            'rooms' => Room::with('roomType')
+                ->withExists(['reservations as has_stays' => fn ($query) => $query->currentOrUpcoming()])
+                ->when($request->status, fn ($query, $status) => $query->where('status', $status))
+                ->orderBy('number')->paginate(20)->withQueryString(),
         ]);
     }
 
@@ -42,6 +49,9 @@ class RoomController extends Controller
     {
         return view('admin.rooms.form', [
             'room' => $room,
+            'blockingStays' => $room->exists
+                ? $room->reservations()->currentOrUpcoming()->orderBy('check_in')->get()
+                : collect(),
             'types' => RoomType::orderBy('name')->get(),
         ]);
     }

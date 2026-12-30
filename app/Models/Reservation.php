@@ -24,6 +24,8 @@ class Reservation extends Model
             'status' => ReservationStatus::class,
             'price_per_night_cents' => 'integer',
             'total_price_cents' => 'integer',
+            'checked_in_at' => 'immutable_datetime',
+            'checked_out_at' => 'immutable_datetime',
             'cancelled_at' => 'immutable_datetime',
         ];
     }
@@ -36,6 +38,15 @@ class Reservation extends Model
     public function room(): BelongsTo
     {
         return $this->belongsTo(Room::class);
+    }
+
+    public function canCheckIn(): bool
+    {
+        $today = today(config('hotel.timezone'))->toDateString();
+
+        return $this->status === ReservationStatus::Confirmed
+            && $this->check_in->toDateString() <= $today
+            && $this->check_out->toDateString() > $today;
     }
 
     public function canBeCancelled(): bool
@@ -59,6 +70,9 @@ class Reservation extends Model
     #[Scope]
     protected function currentOrUpcoming(Builder $query): void
     {
-        $query->blocking()->where('check_out', '>', today(config('hotel.timezone'))->toDateString());
+        $query->blocking()->where(function (Builder $active) {
+            $active->where('check_out', '>', today(config('hotel.timezone'))->toDateString())
+                ->orWhere('status', ReservationStatus::CheckedIn);
+        });
     }
 }

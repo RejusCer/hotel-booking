@@ -13,8 +13,9 @@
         <nav class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-3 px-5 py-5" aria-label="Administration">
             <a class="mr-auto text-xl font-semibold" href="{{ route('admin') }}">Hotel Booking</a>
             <a class="hover:underline" href="{{ route('account') }}">My account</a>
-            <div class="order-last flex w-full gap-6 sm:order-none sm:w-auto">
-                @foreach (['rooms' => 'Rooms', 'room-types' => 'Room types'] as $path => $label)
+            <div class="order-last flex w-full flex-wrap gap-x-5 gap-y-3 lg:order-none lg:w-auto">
+                <a class="hover:underline" href="{{ route('admin') }}">Dashboard</a>
+                @foreach (['reservations' => 'Reservations', 'customers' => 'Customers', 'rooms' => 'Rooms', 'room-types' => 'Room types'] as $path => $label)
                     <a href="{{ route('admin.'.$path.'.index') }}" class="hover:underline aria-current:text-[#ffdb9c] aria-current:underline underline-offset-4"
                         @if(request()->routeIs('admin.'.$path.'.*')) aria-current="true" @endif>{{ $label }}</a>
                 @endforeach

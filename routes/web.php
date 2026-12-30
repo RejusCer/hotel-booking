@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\CustomerController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\ReservationController as AdminReservationController;
 use App\Http\Controllers\Admin\RoomController;
 use App\Http\Controllers\Admin\RoomTypeController;
 use App\Http\Controllers\RegisteredUserController;
@@ -33,8 +36,15 @@ Route::middleware('auth')->group(function () {
         ->can('cancel', 'reservation')->name('reservations.cancel');
 
     Route::prefix('admin')->middleware('can:accessAdmin,'.User::class)->group(function () {
-        Route::view('/', 'admin')->name('admin');
+        Route::get('/', DashboardController::class)->name('admin');
         Route::name('admin.')->group(function () {
+            Route::resource('customers', CustomerController::class)->only(['index', 'show', 'update']);
+            Route::get('customers/{customer}/reservations/create', [AdminReservationController::class, 'create'])->name('reservations.create');
+            Route::post('customers/{customer}/reservations', [AdminReservationController::class, 'store'])->name('reservations.store');
+            Route::resource('reservations', AdminReservationController::class)->only(['index', 'show']);
+            Route::patch('reservations/{reservation}/check-in', [AdminReservationController::class, 'checkIn'])->name('reservations.check-in');
+            Route::patch('reservations/{reservation}/check-out', [AdminReservationController::class, 'checkOut'])->name('reservations.check-out');
+            Route::patch('reservations/{reservation}/cancel', [AdminReservationController::class, 'cancel'])->name('reservations.cancel');
             Route::resource('room-types', RoomTypeController::class)->except('show');
             Route::resource('rooms', RoomController::class)->except('show');
         });
